@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Gastos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Controle de Gastos 💰</h1>
+            <div class="resumo">
+                <div class="card receitas">
+                    <h3>Receitas</h3>
+                    <p id="total-receitas">R$ 0,00</p>
+                </div>
+                <div class="card despesas">
+                    <h3>Despesas</h3>
+                    <p id="total-despesas">R$ 0,00</p>
+                </div>
+                <div class="card saldo">
+                    <h3>Saldo</h3>
+                    <p id="saldo-total">R$ 0,00</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="formulario">
+                <h2>Nova Transação</h2>
+                <form id="form-transacao">
+                    <div class="grupo-form">
+                        <label for="descricao">Descrição</label>
+                        <input type="text" id="descricao" placeholder="Ex: Salário, Aluguel, Supermercado" required>
+                    </div>
+                    
+                    <div class="grupo-form">
+                        <label for="valor">Valor (R$)</label>
+                        <input type="number" id="valor" step="0.01" placeholder="0,00" required>
+                    </div>
+                    
+                    <div class="grupo-form">
+                        <label for="tipo">Tipo</label>
+                        <select id="tipo" required>
+                            <option value="receita">📈 Receita</option>
+                            <option value="despesa">📉 Despesa</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grupo-form">
+                        <label for="categoria">Categoria</label>
+                        <select id="categoria">
+                            <option value="outros">Outros</option>
+                            <option value="alimentacao">Alimentação</option>
+                            <option value="transporte">Transporte</option>
+                            <option value="moradia">Moradia</option>
+                            <option value="lazer">Lazer</option>
+                            <option value="saude">Saúde</option>
+                            <option value="salario">Salário</option>
+                            <option value="freelance">Freelance</option>
+                        </select>
+                    </div>
+                    
+                    <div class="grupo-form">
+                        <label for="data">Data</label>
+                        <input type="date" id="data" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-adicionar">➕ Adicionar Transação</button>
+                </form>
+            </section>
+
+            <section class="lista-transacoes">
+                <div class="filtros">
+                    <h2>Histórico</h2>
+                    <div class="botoes-filtro">
+                        <button onclick="filtrarTransacoes('todos')" class="filtro ativo">Todos</button>
+                        <button onclick="filtrarTransacoes('receita')" class="filtro">Receitas</button>
+                        <button onclick="filtrarTransacoes('despesa')" class="filtro">Despesas</button>
+                    </div>
+                </div>
+                
+                <div id="lista-vazia" class="lista-vazia">
+                    <p>Nenhuma transação cadastrada ainda.</p>
+                </div>
+                
+                <ul id="transacoes-lista"></ul>
+                
+                <button onclick="limparTudo()" class="btn-limpar">🗑️ Limpar Tudo</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #042f6e 0%, #65e8ec 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: #666;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.receitas p { color: #2ecc71; }
+.despesas p { color: #e74c3c; }
+.saldo p { color: #3498db; }
+
+main {
+    display: grid;
+    gap: 30px;
+}
+
+.formulario, .lista-transacoes {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.grupo-form {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 600;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #f3f3f3;
+}
+
+.btn-adicionar {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #0d2761 0%, #041542 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-adicionar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(96, 117, 212, 0.4);
+}
+
+.filtros {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.botoes-filtro {
+    display: flex;
+    gap: 10px;
+}
+
+.filtro {
+    padding: 8px 16px;
+    border: 2px solid #667eea;
+    background: white;
+    color: #667eea;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filtro.ativo, .filtro:hover {
+    background: #667eea;
+    color: white;
+}
+
+.lista-vazia {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+    font-style: italic;
+}
+
+#transacoes-lista {
+    list-style: none;
+}
+
+.transacao-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border-left: 5px solid;
+    transition: transform 0.2s;
+}
+
+.transacao-item:hover {
+    transform: translateX(5px);
+}
+
+.transacao-item.receita {
+    border-left-color: #2ecc71;
+}
+
+.transacao-item.despesa {
+    border-left-color: #e74c3c;
+}
+
+.transacao-info h4 {
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.transacao-info small {
+    color: #888;
+    font-size: 0.85rem;
+}
+
+.transacao-valor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.valor {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.receita .valor { color: #2ecc71; }
+.despesa .valor { color: #e74c3c; }
+
+.btn-excluir {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.btn-excluir:hover {
+    background: #ee5a5a;
+}
+
+.btn-limpar {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    background: #e74c3c;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+.btn-limpar:hover {
+    background: #c0392b;
+}
+
+@media (max-width: 600px) {
+    .resumo {
+        grid-template-columns: 1fr;
+    }
+    
+    .filtros {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
